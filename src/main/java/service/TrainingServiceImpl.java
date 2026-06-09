@@ -37,10 +37,9 @@ public class TrainingServiceImpl implements TrainingService {
     @Value("${team.starters-count:5}")
     private int startersCount;
 
-    private final PlayerRepository              playerRepository;
-    private final TrainingSessionRepository     sessionRepository;
+    private final PlayerRepository            playerRepository;
+    private final TrainingSessionRepository    sessionRepository;
     private final PlayerSessionResultRepository resultRepository;
-
 
     @Override
     @Transactional
@@ -75,7 +74,6 @@ public class TrainingServiceImpl implements TrainingService {
                 .results(results)
                 .build();
     }
-
 
     @Override
     @Transactional(readOnly = true)
@@ -131,7 +129,6 @@ public class TrainingServiceImpl implements TrainingService {
                 .build();
     }
 
-
     private List<PlayerResultDTO> processPlayerResults(List<PlayerTrainingDTO> playerDtos,
                                                        TrainingSession session) {
         List<PlayerResultDTO> results = new ArrayList<>();
@@ -167,7 +164,6 @@ public class TrainingServiceImpl implements TrainingService {
                 .orElseGet(() -> playerRepository.save(Player.builder().name(name).build()));
     }
 
-
     double calculateScore(Double shotPower, Double speed, Integer effectivePasses) {
         return (shotPower * SHOT_POWER_WEIGHT)
              + (speed     * SPEED_WEIGHT)
@@ -176,6 +172,6 @@ public class TrainingServiceImpl implements TrainingService {
 
     private double round(double value, int decimals) {
         double factor = Math.pow(10, decimals);
-        return Math.round(value * factor) / factor;
+        return Math.round(value * factor) / factor; 
     }
 }
